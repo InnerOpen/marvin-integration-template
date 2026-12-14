@@ -34,3 +34,6 @@ packages = ["src/marvin_integration_example"]
 [tool.ruff]
 line-length = 150
 target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
