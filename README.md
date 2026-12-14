@@ -1,6 +1,6 @@
 # marvin-integration-template
 
-A copyable skeleton for building a [Marvin](https://claude.ai/code) integration. Clone it, rename,
+A copyable skeleton for building a [Marvin](https://github.com/InnerOpen/marvin) integration. Clone it, rename,
 implement, publish — an installed Marvin discovers your provider through its `marvin.integrations`
 entry point, with **no changes to Marvin core or its frontend**.
 
@@ -25,7 +25,8 @@ entry point, with **no changes to Marvin core or its frontend**.
    - `config_schema` — JSON schema for non-secret settings; the form is generated from it
    - `check()` — health probe → `(status, error)`
    - `run_action()` — outbound actions; return a result dict
-   - `poll()` / `on_webhook()` — for sources: return `PolledEvent`s; the core dispatches them
+   - for sources: an action that returns `records`, run by a scheduled task. Marvin does not call `poll()` or
+     `on_webhook()`
    - `guide` / `recipes` (SDK 0.9.0) — a markdown how-to beside the module (`guide.md`) that Marvin's agents and
      manual search read, and ready-made workflows for Marvin's Workflow Library; see the SDK README,
      "Teach Marvin about it"
